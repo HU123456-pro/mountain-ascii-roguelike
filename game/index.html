@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #10131c; color: #e8e2d0; font-family: Georgia, serif; min-height: 100vh;
+    background-image: radial-gradient(1000px 520px at 50% -10%, #27324f, #10131c 72%); }
+  #app { max-width: 1260px; margin: 0 auto; padding: 10px 14px; }
+  header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  h1 { font-size: 29px; color: #ffd98a; letter-spacing: .4px; }
+  h1 small { display: block; font-size: 12.5px; color: #9fb2d8; letter-spacing: 2.6px; text-transform: uppercase; }
+  #status { margin-left: auto; font-size: 17px; background: #1a2138; border: 2px solid #37477a;
+    border-radius: 12px; padding: 7px 16px; }
+  #status b { color: #ffd98a; }
+  #layout { display: flex; gap: 14px; margin-top: 10px; align-items: stretch; }
+  #mapWrap { flex: 1 1 auto; background: #0a0d16; border: 3px solid #4a3a22; border-radius: 14px;
+    padding: 10px 6px; box-shadow: 0 12px 30px rgba(0,0,0,.55); }
+  #map { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 39px; line-height: 1.13;
+    text-align: center; white-space: pre; letter-spacing: 3px; }
+  #side { width: 356px; flex: 0 0 356px; display: flex; flex-direction: column; gap: 10px; }
+  .panel { background: #1a2138; border: 2px solid #37477a; border-radius: 14px; padding: 10px 14px; }
+  .panel h2 { font-size: 14px; letter-spacing: 2.2px; text-transform: uppercase; color: #9fb2d8; margin-bottom: 6px; }
+  .panel p, .panel li { font-size: 15px; line-height: 1.42; }
+  .panel ul { list-style: none; }
+  #quest b, #clue b { color: #ffd98a; }
+  #intent { border-color: #a8542e; background: #2c1e1a; }
+  #intent p { color: #ffc9a8; }
+  #log { flex: 1; min-height: 96px; }
+  #log p { font-size: 15px; color: #cfd8ee; }
+  #log p:first-of-type { color: #ffe9bb; }
+  #mini { font-family: 'DejaVu Sans Mono', monospace; font-size: 19px; line-height: 1.25; text-align: center; white-space: pre; }
+  footer { text-align: center; color: #93a8d4; font-size: 13.5px; margin-top: 9px; line-height: 1.5; }
+  kbd { background: #232c4a; border: 1px solid #4a5d96; border-bottom-width: 3px; border-radius: 5px; padding: 0 6px; font-family: inherit; }
+  #overlay { position: fixed; inset: 0; background: rgba(8,11,22,.8); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #overlay.show { display: flex; }
+  .card { background: #f4ead2; color: #2e2413; border: 5px solid #8a5a1d; border-radius: 20px;
+    padding: 28px 42px; text-align: center; max-width: 640px; box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .card h2 { font-size: 34px; color: #7a4b12; margin-bottom: 8px; }
+  .card p { font-size: 17.5px; line-height: 1.55; margin-bottom: 14px; }
+  button { font: inherit; font-size: 16px; font-weight: bold; background: #f2a541; color: #3a2205;
+    border: 2px solid #8a5a1d; border-radius: 12px; padding: 8px 18px; cursor: pointer; box-shadow: 0 3px 0 #8a5a1d; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>When the Mountain Calls<small>An ASCII Roguelike · nine regions · one @ · original art &amp; code, no external assets</small></h1>
+    <div id="status"></div>
+  </header>
+  <div id="layout">
+    <div id="mapWrap"><div id="map"></div></div>
+    <div id="side">
+      <div class="panel"><h2>Quest &amp; the true clue</h2><p id="quest"></p><p id="clue"></p></div>
+      <div class="panel" id="intent"><h2>⚠ Ordinary encounter — your choice</h2><p id="intentText"></p></div>
+      <div class="panel"><h2>Gear you carry</h2><ul id="gear"></ul></div>
+      <div class="panel"><h2>The pass · 9 regions</h2><div id="mini"></div></div>
+      <div class="panel" id="log"><h2>Trail log</h2><div id="logLines"></div></div>
+    </div>
+  </div>
+  <footer>
+    <kbd>←↑↓→</kbd>/<kbd>WASD</kbd> move &amp; bump-attack · <kbd>X</kbd> shove (into scree, chasm or wall) · <kbd>F</kbd> throw stone ·
+    <kbd>Space</kbd> wait / bait · <kbd>E</kbd> quest &amp; shrines · <kbd>Q</kbd> eat herb · <kbd>R</kbd> restart seed<br>
+    ^ high ground +1 damage · % scree slips beasts · ~ chasm (needs rope) · = ice (needs crampons) · : dark (needs lantern) ·
+    Original ASCII art &amp; code — no external assets, plays offline. Credits: design, code &amp; glyphs by the entrant.
+  </footer>
+</div>
+<div id="overlay"><div class="card" id="card"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
